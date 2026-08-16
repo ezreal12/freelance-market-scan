@@ -1,0 +1,164 @@
+{
+  "scan_date": "2026-08-16",
+  "collection_completed": "2026-08-17",
+  "topic": "AI agent harness (coding-agent CLI tools) and MCP server development",
+  "axes": {
+    "A": {"label": "AI agent harness / coding-agent development", "terms": ["coding agent", "AI agent framework"]},
+    "B": {"label": "MCP server development", "terms": ["MCP", "MCP server", "Model Context Protocol"]}
+  },
+  "reference_niches": {
+    "mature": {"name": "python", "freelancer_skill_id": 13},
+    "emerging": {"name": "claude_code", "freelancer_skill_id": 3159,
+      "note": "conceptually adjacent to Axis A itself; weakens Axis A niche-band comparisons specifically — see report.md Answer section"}
+  },
+  "personal_fit_parameters_supplied": false,
+  "opportunity_path_used": "B",
+  "headline_counts": {
+    "coding agent": {
+      "axis": "A",
+      "freelancer_com": {"active_total": 156, "surface": "free_text", "skill_tag_match": null},
+      "upwork": {"jobs_found": 1033},
+      "fiverr": {"results": "1700+"},
+      "malt": {"tag": null, "proxy_tag": "ai-agent", "proxy_tag_count": 100}
+    },
+    "AI agent framework": {
+      "axis": "A",
+      "freelancer_com": {"active_total": 1024, "records_enumerated": 1020, "surface": "free_text", "skill_tag_match": null,
+        "note": "corrected post-Checkpoint-2 from an initial unjustified 200-record cap to full enumeration"},
+      "upwork": {"jobs_found": 1570},
+      "fiverr": {"results": "2300+"},
+      "malt": {"tag": null, "proxy_tag": "ai-agent", "proxy_tag_count": 100}
+    },
+    "MCP": {
+      "axis": "B",
+      "freelancer_com": {"active_total": 1, "surface": "skill_tag", "skill_tag_match": 3104, "skill_tag_name": "Model Context Protocol (MCP)",
+        "free_text_active_total": 2},
+      "upwork": {"jobs_found": 352},
+      "fiverr": {"results": "1500+"},
+      "malt": {"tag": "mcp", "tag_page_count": 100}
+    },
+    "MCP server": {
+      "axis": "B",
+      "freelancer_com": {"active_total": 200, "surface": "free_text", "skill_tag_match": null},
+      "upwork": {"jobs_found": 116},
+      "fiverr": {"results": 735},
+      "malt": {"search_q": "MCP server", "exact_total": 94, "cards_collected": 24,
+        "note": "the one session-wide Malt search this run; exact total exposed via facet sums"}
+    },
+    "Model Context Protocol": {
+      "axis": "B",
+      "freelancer_com": {"active_total": 1, "surface": "skill_tag", "skill_tag_match": 3104, "skill_tag_name": "Model Context Protocol (MCP)",
+        "note": "identical skill tag to the 'MCP' term above, not independently re-measured",
+        "free_text_active_total": 477},
+      "upwork": {"jobs_found": 102},
+      "fiverr": {"results": 686},
+      "malt": {"tag": null}
+    },
+    "python (reference, mature)": {
+      "axis": "reference",
+      "freelancer_com": {"active_total": 207, "surface": "skill_tag", "skill_tag_match": 13},
+      "upwork": {"jobs_found": 2523},
+      "fiverr": {"results": "21000+"},
+      "malt": {"tag": "python", "tag_page_count": 100}
+    },
+    "claude_code (reference, emerging)": {
+      "axis": "reference",
+      "freelancer_com": {"active_total": 4, "surface": "skill_tag", "skill_tag_match": 3159},
+      "upwork": {"jobs_found": 1158},
+      "fiverr": {"results": "3400+"},
+      "malt": {"tag": null, "note": "no 'claude' tag exists anywhere in Malt's 1144-tag directory"}
+    }
+  },
+  "velocity_24h_over_active_total": {
+    "coding agent": 0.199,
+    "AI agent framework": 0.120,
+    "MCP": null,
+    "MCP server": 0.120,
+    "Model Context Protocol": 0.115,
+    "python": 0.140,
+    "claude_code": 0.250,
+    "note": "MCP skill-tag active_total=1, velocity undefined/unstable at that n"
+  },
+  "collection_counts": {
+    "freelancer_com": {
+      "coding agent": 156,
+      "AI agent framework": 1020,
+      "MCP": 1,
+      "MCP server": 200,
+      "Model Context Protocol": 1,
+      "python": null,
+      "claude_code": null,
+      "note": "reference niches measured via demand/velocity calls only, not full project enumeration"
+    },
+    "upwork": {
+      "job_cards_per_term": 30,
+      "detail_bodies_per_term": 15,
+      "catalog_cards_per_term": 24,
+      "terms_covered": 5,
+      "reference_niches_covered": 2,
+      "total_cards": 150,
+      "total_bodies": 75,
+      "self_corrections": 1,
+      "self_correction_note": "'MCP' term detail bodies initially shortcut to 4/15, caught and redone to 15/15"
+    },
+    "fiverr": {
+      "gig_cards_per_term_phase1": "~47",
+      "gig_detail_bodies_per_term_phase2": 10,
+      "terms_covered_phase2": 5,
+      "reference_niches_phase1_only": 2,
+      "total_phase2_bodies": 50,
+      "captcha_interruptions": 3,
+      "captcha_detail": [
+        {"phase": "Phase 1", "term": "MCP", "outcome": "solved_and_cleared"},
+        {"phase": "Phase 2", "term": "coding agent", "record": "~4/10", "outcome": "voided_not_solved",
+          "reason": "browser closed externally before user confirmation; block state lost with the tab"},
+        {"phase": "Phase 2", "term": "MCP", "record": "9/10", "outcome": "solved_and_independently_verified",
+          "url": "https://www.fiverr.com/sunmeetsingh26/teach-or-help-you-learn-react-nodejs-angular-mongodb-mysql",
+          "code": "PXCR10002539"}
+      ]
+    },
+    "malt": {
+      "mcp_tag_cards": 100,
+      "ai_agent_proxy_tag_cards": 100,
+      "python_reference_tag_cards": 100,
+      "mcp_server_search_cards": 24,
+      "mcp_server_search_exact_total": 94,
+      "total_distinct_profile_cards": 324,
+      "blocks": 0
+    },
+    "niche_candidates": {
+      "candidates_tested": 5,
+      "candidates_list": ["Claude", "AI Bot", "LangChain", "AI-Generated Code", "Penetration Testing / MCP security audit"],
+      "co_occurrence_base_size": 140,
+      "co_occurrence_base_excluded_noise_cards": 10,
+      "contamination_check_max_term_share": 0.214,
+      "passed_niche_and_gap": ["AI Bot"],
+      "rejected": ["Claude", "LangChain"],
+      "below_floor_but_flagged": ["MCP / agent security auditing", "AI-generated-code rescue/fix"],
+      "raw_data_file": "raw/niche-candidates.md"
+    }
+  },
+  "gate_status": {
+    "demand_platform_returned_data": true,
+    "term_phrasings_measured": 5,
+    "reference_niches_measured_demand_and_supply": true,
+    "bodies_read_every_term": true,
+    "every_niche_candidate_has_supply_number": true,
+    "contamination_check_run": true,
+    "price_claims_n_geq_20": true,
+    "trend_claims_have_velocity_or_prior_snapshot": "velocity_only_no_prior_snapshot",
+    "every_platform_record_count_recorded": true
+  },
+  "raw_files": [
+    "raw/freelancer-com.md",
+    "raw/upwork.md",
+    "raw/fiverr.md",
+    "raw/malt.md",
+    "raw/niche-candidates.md"
+  ],
+  "checkpoints": [
+    {"n": 1, "note": "settled scan parameters, terms, reference niches, claude_code adjacency caveat agreed"},
+    {"n": 2, "note": "completeness gate reviewed; 2 corrections required and made — Fiverr CAPTCHA history logged, Freelancer.com AI-agent-framework cap removed"},
+    {"n": 3, "note": "full report text reviewed; niche-candidate data moved from scratchpad to raw/niche-candidates.md before final sign-off"}
+  ]
+}

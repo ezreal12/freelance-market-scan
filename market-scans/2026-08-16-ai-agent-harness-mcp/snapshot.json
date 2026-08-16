@@ -1,0 +1,81 @@
+{
+  "topic": "ai-agent-harness-mcp",
+  "scan_date": "2026-08-16",
+  "terms": ["MCP server", "Model Context Protocol", "AI agent development", "Claude Code"],
+  "depth_tier": "standard",
+  "reference_skills": {
+    "python": {"freelancer_skill_id": 13, "active_total": 212, "posted_7d": 203, "posted_24h": 29, "velocity_24h_ratio": 0.1368},
+    "claude_code": {"freelancer_skill_id": 3159, "active_total": 5, "posted_7d": 5, "posted_24h": 3, "velocity_24h_ratio": 0.60}
+  },
+  "demand": {
+    "freelancer_com": {
+      "MCP server / Model Context Protocol": {"skill_id": 3104, "skill_name": "Model Context Protocol (MCP)", "active_total": 1, "posted_7d": 1, "posted_24h": 0, "velocity_24h_ratio": 0.0},
+      "Claude Code": {"skill_id": 3159, "active_total": 5, "posted_7d": 5, "posted_24h": 3, "velocity_24h_ratio": 0.60},
+      "AI agent development (4-skill cluster)": {
+        "skill_ids": [2986, 2801, 3028, 3106],
+        "skill_names": ["AI Development", "Autonomous AI", "AI Agents", "AI Agent Swarms"],
+        "active_total_summed": 70,
+        "per_skill": {
+          "2986_AI Development": {"active_total": 60, "posted_7d": 57, "posted_24h": 11, "velocity_24h_ratio": 0.1833},
+          "2801_Autonomous AI": {"active_total": 0, "posted_7d": 0, "posted_24h": 0, "velocity_24h_ratio": null},
+          "3028_AI Agents": {"active_total": 9, "posted_7d": 8, "posted_24h": 1, "velocity_24h_ratio": 0.1111},
+          "3106_AI Agent Swarms": {"active_total": 1, "posted_7d": 0, "posted_24h": 0, "velocity_24h_ratio": 0.0}
+        }
+      },
+      "platform_wide": {"active_all_skills": 6046, "projects_24h_all_skills": 1688, "registered_users": 89531792, "total_projects_all_time": 25782309}
+    },
+    "upwork": {
+      "MCP server": {"jobs_found": 119, "url": "https://www.upwork.com/nx/search/jobs/?q=MCP%20server&sort=recency"},
+      "Model Context Protocol": {"jobs_found": 105, "url": "https://www.upwork.com/nx/search/jobs/?q=Model%20Context%20Protocol&sort=recency"},
+      "AI agent development": {"jobs_found": 3187, "url": "https://www.upwork.com/nx/search/jobs/?q=AI%20agent%20development&sort=recency"},
+      "Claude Code": {"jobs_found": 1169, "url": "https://www.upwork.com/nx/search/jobs/?q=Claude%20Code&sort=recency"}
+    }
+  },
+  "supply_pricing": {
+    "fiverr_usd_starting_price": {
+      "MCP server": {"n": 46, "median": 100, "min": 25, "max": 3000, "results_headline": "735"},
+      "Model Context Protocol": {"n": 48, "median": 90, "min": 10, "max": 3000, "results_headline": "654"},
+      "AI agent development": {"n": 43, "median": 100, "min": 50, "max": 1800, "results_headline": "20000+"},
+      "Claude Code": {"n": 45, "median": 30, "min": 5, "max": 500, "results_headline": "3400+"}
+    },
+    "malt_eur_day_rate": {
+      "mcp_tag": {"n": 450, "median": 590, "min": 125, "max": 950, "covers_terms": ["MCP server", "Model Context Protocol"], "unique_profiles": 462},
+      "ai-agent_tag": {"n": 227, "median": 550, "min": 125, "max": 950, "covers_terms": ["AI agent development"], "unique_profiles": 232},
+      "claude_code": {"dedicated_tag_exists": false, "indirect_skill_mentions": 51}
+    },
+    "fiverr_new_seller_share": {
+      "MCP server": {"new_seller": 600, "total_level_facet": 678, "share": 0.885},
+      "AI agent development": {"new_seller": 16000, "total_level_facet": 19800, "share": 0.808},
+      "Claude Code": {"new_seller": 2900, "total_level_facet": 3320, "share": 0.873},
+      "Model Context Protocol": {"facet_available": false}
+    }
+  },
+  "adjacent_niches_round1": [
+    {"candidate": "AI Automation", "freelancer_skill_id": 3380, "fl_cooccurrence_pct": 32.0, "active_total": 44, "posted_7d": 43, "posted_24h": 6, "velocity_24h_ratio": 0.1364, "cross_platform_echo": "Fiverr Automations & Agents category; Malt Automatisation IA / n8n (below Malt's own floor)"},
+    {"candidate": "AI Integration", "freelancer_skill_id": 3375, "fl_cooccurrence_pct": 29.3, "active_total": 35, "posted_7d": 34, "posted_24h": 1, "velocity_24h_ratio": 0.0286, "cross_platform_echo": "Fiverr AI Integrations category"},
+    {"candidate": "AI Model Development", "freelancer_skill_id": 2919, "fl_cooccurrence_pct": 28.0, "active_total": 39, "posted_7d": 39, "posted_24h": 1, "velocity_24h_ratio": 0.0256, "cross_platform_echo": "weak - Upwork AI Model Integration 7.5%, below floor"},
+    {"candidate": "AI Chatbot Development", "freelancer_skill_id": 2916, "fl_cooccurrence_pct": 25.3, "active_total": 40, "posted_7d": 40, "posted_24h": 3, "velocity_24h_ratio": 0.075, "cross_platform_echo": "Fiverr Chatbot Development / AI Chatbot Development categories"},
+    {"candidate": "AI Content Creation", "freelancer_skill_id": 2921, "fl_cooccurrence_pct": 22.7, "active_total": 98, "posted_7d": 97, "posted_24h": 12, "velocity_24h_ratio": 0.1224, "cross_platform_echo": "FL-only, flagged likely noise from broad AI Development tag bucket"}
+  ],
+  "excluded_candidates": [
+    {"name": "AI Agent Development (Upwork tag)", "pct": 20.0, "reason": "duplicate of already-measured seed cluster"},
+    {"name": "Agent IA (Malt)", "pct": 37.3, "reason": "duplicate of already-measured seed cluster (French for AI Agent)"},
+    {"name": "intelligence artificielle (Malt)", "pct": 22.6, "reason": "too generic to constitute a niche"}
+  ],
+  "sub_threshold_hypotheses": [
+    {"name": "RAG / Retrieval-Augmented Generation", "malt_pct": 13.6},
+    {"name": "n8n", "malt_pct": 12.9},
+    {"name": "LangChain", "upwork_pct": 5.0, "malt_pct": 3.2}
+  ],
+  "collection_counts": {
+    "freelancer_com": {"demand_records": 75, "niche_candidate_skills_measured": 5, "captcha_blocks": 0},
+    "upwork": {"job_cards": 120, "target": 120, "captcha_blocks": 0},
+    "fiverr": {"gigs": 182, "target": 188, "captcha_blocks": 2, "blocks_resolved": true},
+    "malt": {"search_cards": 24, "search_target": 96, "tag_page_profiles": 694, "signup_wall_blocks_terms": 3, "signup_wall_is_captcha": false}
+  },
+  "gate_findings": {
+    "price_claims_dropped_insufficient_n": ["Freelancer.com MCP (n=1)", "Freelancer.com Claude Code (n=4-5)"],
+    "no_prior_snapshot": true,
+    "currency_normalization_not_done": "Freelancer.com budgets mix USD/INR/EUR/GBP/AUD/SGD/CAD, not converted this run"
+  }
+}

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하네스 & MCP 부업 가이드</title>
+
+<style>
+:root{
+  --bg:#f6f7f6;
+  --surface:#ffffff;
+  --ink:#171b1f;
+  --ink-muted:#5a6570;
+  --ink-faint:#8a939c;
+  --line:#e1e4e6;
+  --accent:#2f4bd6;
+  --accent-ink:#26399e;
+  --accent-soft:#e9edfc;
+  --ok:#1f7a4d;
+  --ok-soft:#e5f4ec;
+  --warn:#a5680b;
+  --warn-soft:#faf0dd;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Noto Sans Mono CJK KR", monospace;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161a;
+    --surface:#1b1e23;
+    --ink:#eceef0;
+    --ink-muted:#a4acb5;
+    --ink-faint:#6d7580;
+    --line:#2b2f36;
+    --accent:#7c93ff;
+    --accent-ink:#c1cbff;
+    --accent-soft:#232a4a;
+    --ok:#5fcf96;
+    --ok-soft:#183227;
+    --warn:#e0a94a;
+    --warn-soft:#3a2c11;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161a;
+  --surface:#1b1e23;
+  --ink:#eceef0;
+  --ink-muted:#a4acb5;
+  --ink-faint:#6d7580;
+  --line:#2b2f36;
+  --accent:#7c93ff;
+  --accent-ink:#c1cbff;
+  --accent-soft:#232a4a;
+  --ok:#5fcf96;
+  --ok-soft:#183227;
+  --warn:#e0a94a;
+  --warn-soft:#3a2c11;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent-soft); color:var(--accent-ink);}
+
+.page{max-width:840px; margin:0 auto; padding:0 24px 96px;}
+
+/* ---- Hero ---- */
+.hero{
+  padding:64px 0 40px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none;}
+h1{
+  font-size:clamp(30px,4.4vw,42px);
+  line-height:1.18;
+  letter-spacing:-0.01em;
+  margin:0 0 18px;
+  text-wrap:balance;
+  font-weight:800;
+}
+.hero-sub{
+  font-size:17px;
+  color:var(--ink-muted);
+  max-width:60ch;
+  margin:0 0 28px;
+}
+.hero-meta{
+  display:flex; flex-wrap:wrap; gap:10px 22px;
+  font-size:13px; color:var(--ink-faint); font-family:var(--mono);
+}
+.hero-meta b{color:var(--ink-muted); font-weight:500;}
+
+/* node diagram */
+.diagram{margin:28px 0 0; overflow:hidden;}
+.diagram svg{display:block; width:100%; height:auto;}
+
+/* ---- section scaffolding ---- */
+section{margin:56px 0;}
+.section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:6px;}
+.section-num{font-family:var(--mono); font-size:13px; color:var(--ink-faint);}
+h2{font-size:23px; margin:0; letter-spacing:-0.01em; font-weight:750;}
+.section-dek{color:var(--ink-muted); font-size:15px; margin:10px 0 26px; max-width:66ch;}
+
+/* summary box */
+.summary{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:26px 28px;
+  display:grid;
+  gap:16px;
+}
+.summary-row{display:flex; gap:14px; align-items:flex-start;}
+.summary-row .k{
+  font-family:var(--mono); font-size:12px; color:var(--accent-ink);
+  background:var(--accent-soft); padding:3px 8px; border-radius:6px;
+  flex:none; margin-top:2px; white-space:nowrap;
+}
+.summary-row .v{font-size:15px; color:var(--ink);}
+.summary-row .v b{font-weight:700;}
+
+/* card list */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px 24px;
+  margin-bottom:14px;
+}
+.card-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;}
+.card-title{font-size:16px; font-weight:700;}
+.tag{
+  font-family:var(--mono); font-size:11px; letter-spacing:.02em;
+  padding:3px 9px; border-radius:100px; white-space:nowrap; flex:none;
+}
+.tag.confirmed{background:var(--ok-soft); color:var(--ok);}
+.tag.speculative{background:var(--warn-soft); color:var(--warn);}
+.card p{margin:0; color:var(--ink-muted); font-size:14.5px;}
+.card .src{margin-top:10px; font-size:12.5px;}
+.card .src a{color:var(--ink-faint);}
+
+/* tables */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface);}
+table{width:100%; border-collapse:collapse; font-size:14px; min-width:560px;}
+th{
+  text-align:left; font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--ink-faint); font-weight:500; padding:12px 16px; border-bottom:1px solid var(--line);
+  background:var(--bg);
+}
+td{padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink);}
+tr:last-child td{border-bottom:none;}
+td.muted{color:var(--ink-muted);}
+td .rate{font-family:var(--mono); font-size:13px; color:var(--accent-ink); white-space:nowrap;}
+
+/* checklist */
+.checklist{display:grid; gap:10px;}
+.check{
+  display:flex; gap:14px; align-items:flex-start;
+  background:var(--surface); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px;
+}
+.check .n{
+  font-family:var(--mono); font-size:12px; color:var(--accent-ink); background:var(--accent-soft);
+  width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;
+}
+.check .t{font-size:14.5px;}
+.check .t b{display:block; font-size:15px; margin-bottom:3px;}
+
+/* callout */
+.callout{
+  border-left:3px solid var(--warn);
+  background:var(--warn-soft);
+  border-radius:0 10px 10px 0;
+  padding:18px 22px;
+  font-size:14.5px;
+  color:var(--ink);
+}
+.callout b{color:var(--warn);}
+
+/* links list */
+.linklist{columns:2; column-gap:32px; font-size:13px;}
+.linklist a{color:var(--ink-muted); display:block; margin-bottom:8px; break-inside:avoid; text-decoration:none; border-bottom:1px dotted var(--line);}
+.linklist a:hover{color:var(--accent-ink); border-bottom-color:var(--accent);}
+
+a{color:var(--accent-ink);}
+
+footer{
+  margin-top:64px; padding-top:24px; border-top:1px solid var(--line);
+  font-size:12.5px; color:var(--ink-faint); font-family:var(--mono);
+}
+
+@media (max-width:600px){
+  .linklist{columns:1;}
+  .summary-row{flex-direction:column; gap:6px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="eyebrow"><span class="dot"></span>SIDE INCOME RESEARCH — AGENT HARNESS &amp; MCP SERVER</div>
+    <h1>에이전트 하네스 &amp; MCP 서버 개발, 부업으로 접근하기</h1>
+    <p class="hero-sub">두 개의 리서치를 종합했습니다. 글로벌 시장의 실제 수요처(바운티·프리랜스·해커톤)와, 한국 시장의 현재 온도(크몽·위시켓·원티드긱스·카카오)를 각각 확인한 결과입니다. 확실한 근거가 있는 내용과 추정을 구분해 표시했습니다.</p>
+    <div class="hero-meta">
+      <span><b>기준일</b> 2026-08-16</span>
+      <span><b>확인됨</b> <span style="color:var(--ok)">●</span> 1차 출처로 확인</span>
+      <span><b>불확실</b> <span style="color:var(--warn)">●</span> 정황상 추정</span>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 800 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="하네스가 여러 MCP 서버를 통해 도구들과 연결되는 구조 다이어그램">
+        <line x1="150" y1="65" x2="330" y2="30" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="150" y1="65" x2="330" y2="65" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="150" y1="65" x2="330" y2="100" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="330" y1="30" x2="500" y2="30" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <line x1="330" y1="65" x2="500" y2="65" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <line x1="330" y1="100" x2="500" y2="100" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle cx="150" cy="65" r="26" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="150" y="69" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">Harness</text>
+        <g font-family="var(--mono)" font-size="9.5" fill="var(--accent-ink)">
+          <rect x="330" y="19" width="90" height="22" rx="11" fill="var(--accent-soft)"/>
+          <text x="375" y="34" text-anchor="middle">MCP server</text>
+          <rect x="330" y="54" width="90" height="22" rx="11" fill="var(--accent-soft)"/>
+          <text x="375" y="69" text-anchor="middle">MCP server</text>
+          <rect x="330" y="89" width="90" height="22" rx="11" fill="var(--accent-soft)"/>
+          <text x="375" y="104" text-anchor="middle">MCP server</text>
+        </g>
+        <g font-family="var(--mono)" font-size="9.5" fill="var(--ink-muted)">
+          <text x="510" y="34">API / DB</text>
+          <text x="510" y="69">사내 툴</text>
+          <text x="510" y="104">외부 서비스</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section id="summary">
+    <div class="section-head"><span class="section-num">00</span><h2>한눈에 보기</h2></div>
+    <div class="summary">
+      <div class="summary-row"><span class="k">글로벌</span><div class="v">가장 확실한 채널은 <b>Upwork 등 프리랜스 플랫폼의 실제 MCP 서버 개발 공고</b>이고, 그다음은 <b>Anthropic 프레임워크 보안 버그바운티</b>와 <b>상금이 걸린 MCP 해커톤</b>입니다. MCP 디렉터리(Smithery·Glama·mcp.so)는 구인 게시판이 <b>아닙니다</b> — 포트폴리오 노출 창구로만 쓰세요.</div></div>
+      <div class="summary-row"><span class="k">한국</span><div class="v">"MCP 서버 개발"이라는 독립 카테고리는 <b>아직 국내 플랫폼에 없습니다.</b> 대신 카카오의 <b>PlayMCP 생태계와 상금 공모전</b>, 그리고 <b>MCP Dev Summit Seoul</b> 같은 커뮤니티가 가장 구체적인 접점입니다. 일감은 "AI 에이전트 개발" 카테고리 아래 묻혀 있습니다.</div></div>
+      <div class="summary-row"><span class="k">포지셔닝</span><div class="v">"MCP 전문가"로 시장을 검색하지 말고, <b>"AI 에이전트/자동화 개발자"로 포지셔닝하되 결과물에 MCP·Claude Agent SDK를 명시</b>하는 편이 실제 발견 가능성이 높습니다.</div></div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="section-head"><span class="section-num">01</span><h2>구체적으로 무엇을 만들 수 있나</h2></div>
+    <p class="section-dek">"부업"으로 팔릴 수 있는 여섯 가지 실제 작업 유형입니다. 확인된 근거 순으로 정렬했습니다.</p>
+
+    <div class="card">
+      <div class="card-top"><span class="card-title">1. 기업용 커스텀 MCP 서버 제작</span><span class="tag confirmed">확인됨</span></div>
+      <p>회사 내부 API/툴을 Claude 등 에이전트가 다룰 수 있도록 MCP 서버로 감싸는 작업. Upwork에 실제 공고가 존재하며, 일부는 "MCP sampling으로 에이전트 행동을 가로채는" 수준의 프로덕션 경험을 요구합니다.</p>
+      <div class="src"><a href="https://www.upwork.com/freelance-jobs/apply/MCP-Developer-Build-Custom-Claude-MCP-Integration-for-Business-Tools_~022072263193693942605/" target="_blank" rel="noopener">Upwork 공고 예시 ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="card-title">2. AI 네이티브 스타트업의 내부 에이전트 툴링</span><span class="tag confirmed">확인됨</span></div>
+      <p>제품이 아니라 사내 워크플로우 — 커스텀 서브에이전트, Claude Code 기반 오케스트레이션 레이어를 계약/파트타임으로 구축. 2~4주 온보딩, 시간당 계약 또는 월 리테이너 형태.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="card-title">3. MCP 서버·에이전트 프레임워크 보안 감사·버그바운티</span><span class="tag confirmed">확인됨</span></div>
+      <p>Anthropic은 HackerOne을 통해 Claude Code·SDK·자체 MCP 통합에 대한 공개 버그바운티를 운영합니다(단, 서드파티 MCP 서버는 제외). 독립 연구자들은 LangChain·LangGraph·CrewAI·AutoGen 등에서 실제 포상금을 받았습니다. MCP 서버의 71%가 보안 점수 "F"라는 감사 결과도 있어, 감사·강화 역량 자체가 차별화 포인트입니다.</p>
+      <div class="src"><a href="https://thenewstack.io/anthropic-public-bug-bounty/" target="_blank" rel="noopener">Anthropic 버그바운티 보도 ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="card-title">4. Claude Partner Network 산하 에이전시 하청</span><span class="tag confirmed">확인됨 (에이전시向)</span></div>
+      <p>Anthropic이 2026년 3월 1억 달러 규모로 출범시킨 파트너 프로그램. 개인 프리랜서 대상은 아니지만, 파트너 에이전시 밑에서 서브컨트랙터로 들어가는 경로는 현실적입니다. "개발자 자격증" 트랙이 연내 나온다고 예고되었으나 현재 가동 여부는 불확실합니다.</p>
+      <div class="src"><a href="https://thenextweb.com/news/anthropic-commits-100m-to-claude-partner-network" target="_blank" rel="noopener">Claude Partner Network 발표 ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="card-title">5. 평가(eval) 하네스 구축</span><span class="tag speculative">불확실</span></div>
+      <p>DeepEval·Promptfoo류 생태계는 성장 중이지만, 독립된 프리랜스 직군이라기보다 큰 에이전트 프로젝트에 포함된 하나의 역량으로 보입니다. 단독 상품화는 아직 이릅니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="card-title">6. Claude Code 플러그인 퍼블리싱</span><span class="tag confirmed">확인됨 (포트폴리오용)</span></div>
+      <p>공식 플러그인 마켓플레이스에 2026년 7월 기준 256개 등록(외부 220개). 직접적인 수익 구조는 없지만 Anthropic 공식 디렉터리에 노출되는 가장 저렴한 포트폴리오 채널입니다.</p>
+      <div class="src"><a href="https://github.com/anthropics/claude-plugins-official" target="_blank" rel="noopener">공식 플러그인 저장소 ↗</a></div>
+    </div>
+  </section>
+
+  <section id="where-global">
+    <div class="section-head"><span class="section-num">02</span><h2>글로벌 — 어디서 찾나</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>채널</th><th>성격</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><b>Upwork</b></td><td class="muted">가장 확실한 실수요</td><td class="muted">일반 AI 개발 <span class="rate">$30–150/hr</span>, 에이전트 특화 <span class="rate">$75–300/hr</span></td></tr>
+          <tr><td><b>HackerOne (Anthropic)</b></td><td class="muted">보안 버그바운티</td><td class="muted">유니버설 탈옥 최대 <span class="rate">$15,000</span> · 서드파티 MCP 서버 제외</td></tr>
+          <tr><td><b>Algora</b></td><td class="muted">GitHub 이슈 바운티</td><td class="muted">langchain-ai · modelcontextprotocol · anthropics 리포 직접 확인 권장</td></tr>
+          <tr><td><b>MCP 해커톤 다수</b></td><td class="muted">상금 + 포트폴리오</td><td class="muted">Global MCP Hackathon 등 <span class="rate">$25K+</span> 상금, 대부분 원격 참가 가능</td></tr>
+          <tr><td><b>Smithery / Glama / mcp.so</b></td><td class="muted">디렉터리 (구인 아님)</td><td class="muted">퍼블리싱 후 노출용 — 자체 수익화된 서버는 5% 미만</td></tr>
+          <tr><td><b>Toptal / Lemon.io / Gun.io</b></td><td class="muted">고급 인력 매칭</td><td class="muted"><span class="rate">$80–200+/hr</span>, MCP 전용 리스팅은 확인 안 됨</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="where-kr">
+    <div class="section-head"><span class="section-num">03</span><h2>한국 — 어디서 찾나</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>채널</th><th>확인된 사실</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><b>카카오 PlayMCP</b></td><td class="muted">개인 개발자도 등록·테스트 가능한 MCP 레지스트리, 약 200개 서버 등재</td><td class="muted">"MCP Player 10" 공모전 총상금 <span class="rate">2,100만원</span> 기집행</td></tr>
+          <tr><td><b>MCP Dev Summit Seoul</b></td><td class="muted">2026-08-13~14 개최, 네이버클라우드·래블업 후원</td><td class="muted">네트워킹 목적, 채용 공고는 없음</td></tr>
+          <tr><td><b>위시켓</b></td><td class="muted">"AI 에이전트" 프로젝트 존재 (월 600만원대 사례 확인)</td><td class="muted">MCP 단독 카테고리 없음, 물량 적음</td></tr>
+          <tr><td><b>원티드긱스</b></td><td class="muted">"AI Agent 개발"이 신규 강조 카테고리</td><td class="muted">LangChain/LangGraph 실무 경험 요구, 평균 프로젝트 단가 약 <span class="rate">1,000만원</span></td></tr>
+          <tr><td><b>크몽</b></td><td class="muted">"AI 에이전트" 카테고리 존재</td><td class="muted">가격대 <span class="rate">20만~200만원</span>, 소규모 단발성 위주</td></tr>
+          <tr><td><b>OKKY</b></td><td class="muted">SI 프리랜서들이 실제로 모이는 커뮤니티</td><td class="muted">구조화된 공고 아님 — 직접 모니터링 필요</td></tr>
+          <tr><td>숨고 / 로켓펀치 / 탤런트뱅크</td><td class="muted">이 분야 관련 증거 없음</td><td class="muted">성격상 채널 부적합 가능성</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:16px;">
+      <b>정직한 판단</b> — "MCP 서버 개발"을 그대로 검색어로 걸면 국내에서는 거의 아무것도 안 나옵니다. Anthropic 서울 오피스 개설, 정부 MOU, 네이버·삼성SDS·LG CNS의 Claude 전사 도입은 <b>선행 신호</b>일 뿐 — 통합·커스터마이징 외주 물량은 보통 6~18개월 뒤에 따라옵니다. 지금은 씨를 뿌리는 시기입니다.
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="section-head"><span class="section-num">04</span><h2>경쟁력 만들기</h2></div>
+    <div class="checklist">
+      <div class="check"><span class="n">1</span><div class="t"><b>공식 MCP 레지스트리에 서버 하나 퍼블리시</b>registry.modelcontextprotocol.io + Smithery/Glama 중 한 곳. 클라이언트가 바로 확인 가능한 증거가 됩니다.</div></div>
+      <div class="check"><span class="n">2</span><div class="t"><b>"토이"가 아닌 프로덕션 관심사 증명</b>인증 스코핑, 입력 검증, 최소 권한 툴 설계. MCP 서버 71%가 보안 낙제라는 현실이 이 지점을 차별화 포인트로 만듭니다.</div></div>
+      <div class="check"><span class="n">3</span><div class="t"><b>Claude Code 플러그인 하나 등록</b>공식 저장소 리뷰를 통과한 작업물은 그 자체로 검증된 이력서가 됩니다.</div></div>
+      <div class="check"><span class="n">4</span><div class="t"><b>오픈소스 에이전트 프레임워크에 기여</b>LangGraph, MCP SDK, Claude Agent SDK 예제 등. 보안 관련 PR은 포트폴리오이자 때로 직접 포상금으로 이어집니다.</div></div>
+      <div class="check"><span class="n">5</span><div class="t"><b>아키텍처를 글로 남기기</b>MCP·에이전트 설계를 설명하는 글은 이 분야 컨설팅 리드 확보의 가장 저비용 경로입니다.</div></div>
+      <div class="check"><span class="n">6</span><div class="t"><b>Claude Agent SDK 사용 경험 명시</b>LangChain만이 아니라 Anthropic 자체 SDK로 만든 프로젝트를 보유하면 상위 단가 공고의 요구 조건과 정확히 맞습니다.</div></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="section-head"><span class="section-num">05</span><h2>첫 2주 실행 체크리스트</h2></div>
+    <div class="checklist">
+      <div class="check"><span class="n">1</span><div class="t">본인 업무나 관심 도메인의 API 하나를 골라 MCP 서버로 만들고 공식 레지스트리 + Smithery/Glama에 등록</div></div>
+      <div class="check"><span class="n">2</span><div class="t">카카오 PlayMCP에 동일 서버(또는 새 서버) 등록 — 다음 공모전 사이클 확인</div></div>
+      <div class="check"><span class="n">3</span><div class="t">크몽·위시켓·원티드긱스에 "AI 에이전트/자동화 개발" 프로필 개설, 설명에 MCP·Claude Agent SDK 명시</div></div>
+      <div class="check"><span class="n">4</span><div class="t">OKKY에서 관련 구인 스레드 모니터링 시작 (검색 알림 설정)</div></div>
+      <div class="check"><span class="n">5</span><div class="t">Upwork에서 "MCP server" 검색 후 공고 5개 분석 — 요구 스킬·단가 패턴 파악</div></div>
+      <div class="check"><span class="n">6</span><div class="t">진행 중인 해커톤 1개 참가 신청 (Global MCP Hackathon 등)</div></div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="section-head"><span class="section-num">06</span><h2>참고 출처</h2></div>
+    <div class="linklist">
+      <a href="https://www.upwork.com/freelance-jobs/mcp/" target="_blank" rel="noopener">Upwork — MCP 관련 공고</a>
+      <a href="https://thenewstack.io/anthropic-public-bug-bounty/" target="_blank" rel="noopener">Anthropic 버그바운티 (The New Stack)</a>
+      <a href="https://registry.modelcontextprotocol.io/" target="_blank" rel="noopener">공식 MCP 레지스트리</a>
+      <a href="https://github.com/anthropics/claude-plugins-official" target="_blank" rel="noopener">Claude Code 공식 플러그인 저장소</a>
+      <a href="https://thenextweb.com/news/anthropic-commits-100m-to-claude-partner-network" target="_blank" rel="noopener">Claude Partner Network</a>
+      <a href="https://globalmcphackathon.com/" target="_blank" rel="noopener">Global MCP Hackathon</a>
+      <a href="https://www.anthropic.com/news/seoul-office-partnerships-korean-ai-ecosystem" target="_blank" rel="noopener">Anthropic 서울 오피스 발표</a>
+      <a href="https://www.kakaocorp.com/page/detail/11674" target="_blank" rel="noopener">카카오 PlayMCP</a>
+      <a href="https://www.kakaocorp.com/page/detail/11855" target="_blank" rel="noopener">카카오 MCP Player 10 공모전</a>
+      <a href="https://events.linuxfoundation.org/mcp-dev-summit-seoul/" target="_blank" rel="noopener">MCP Dev Summit Seoul</a>
+      <a href="https://www.wishket.com/project/151733/" target="_blank" rel="noopener">위시켓 AI 에이전트 프로젝트 사례</a>
+      <a href="https://www.wanted.co.kr/wd/352438" target="_blank" rel="noopener">원티드긱스 AI Agent 공고 사례</a>
+      <a href="https://kmong.com/category/651" target="_blank" rel="noopener">크몽 AI 카테고리</a>
+      <a href="https://techblog.woowahan.com/22342/" target="_blank" rel="noopener">우아한형제들 MCP 해커톤</a>
+    </div>
+  </section>
+
+  <footer>
+    두 개의 리서치 에이전트(글로벌 / 국내)가 웹 검색으로 수집한 내용을 종합. 근거가 약한 항목은 본문에 명시. 2026-08-16 기준.
+  </footer>
+
+</div>
+</body>
+</html>
